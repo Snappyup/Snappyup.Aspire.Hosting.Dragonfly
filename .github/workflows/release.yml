@@ -10,6 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      id-token: write # OIDC token for nuget.org trusted publishing
     steps:
       - uses: actions/checkout@v7
         with:
@@ -31,7 +32,14 @@ jobs:
           VERSION="${TAG_NAME#v}"
           dotnet pack Snappyup.Aspire.Hosting.Dragonfly.slnx -c Release -o ./artifacts -p:Version="${VERSION}"
 
+      # Trusted publishing: exchanges the GitHub OIDC token for a one-hour nuget.org API key (no stored secret).
+      - name: NuGet login
+        id: login
+        uses: NuGet/login@v1
+        with:
+          user: victorious # nuget.org profile name that owns the trusted publishing policy
+
       - name: Push to NuGet.org
         run: dotnet nuget push artifacts/*.nupkg -k "${NUGET_API_KEY}" -s https://api.nuget.org/v3/index.json --skip-duplicate
         env:
-          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
+          NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
