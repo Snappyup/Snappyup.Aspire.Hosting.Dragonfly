@@ -1,14 +1,16 @@
 <Project>
   <PropertyGroup>
-    <MicrosoftSourceLinkGitHubPackageVersion>10.0.301</MicrosoftSourceLinkGitHubPackageVersion>
+    <MicrosoftSourceLinkGitHubPackageVersion>11.0.100</MicrosoftSourceLinkGitHubPackageVersion>
     <AspNetCoreHealthChecksRedisPackageVersion>9.0.0</AspNetCoreHealthChecksRedisPackageVersion>
     <AspireHostingPackageVersion>13.3.3</AspireHostingPackageVersion>
   </PropertyGroup>
   <ItemGroup>
-    <PackageVersion Include="Aspire.Hosting" Version="13.4.6" />
+    <!-- Aspire 17 ships for net10.0 only; net8.0/net9.0 stay on the 13.x line (13.6.5 patches CVE-2026-120006). -->
+    <PackageVersion Include="Aspire.Hosting" Version="17.0.1" Condition="'$(TargetFramework)' == 'net10.0'" />
+    <PackageVersion Include="Aspire.Hosting" Version="13.6.5" Condition="'$(TargetFramework)' != 'net10.0'" />
     <PackageVersion Include="AspNetCore.HealthChecks.Redis" Version="$(AspNetCoreHealthChecksRedisPackageVersion)" />
-    <PackageVersion Include="MessagePack" Version="3.1.8" />
-    <PackageVersion Include="MessagePack.Annotations" Version="3.1.8" />
+    <PackageVersion Include="MessagePack" Version="3.1.12" />
+    <PackageVersion Include="MessagePack.Annotations" Version="3.1.12" />
     <PackageVersion Include="Microsoft.SourceLink.GitHub" Version="$(MicrosoftSourceLinkGitHubPackageVersion)" />
   </ItemGroup>
 </Project>
