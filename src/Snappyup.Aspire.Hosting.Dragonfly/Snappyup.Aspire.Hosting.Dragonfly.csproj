@@ -8,9 +8,9 @@
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <IsPackable>true</IsPackable>
     <PackageId>Snappyup.Aspire.Hosting.Dragonfly</PackageId>
-    <Version>1.0.3</Version>
-    <AssemblyVersion>2026.06.16.1517</AssemblyVersion>
-    <FileVersion>2026.06.16.1517</FileVersion>
+    <Version>1.0.4</Version>
+    <AssemblyVersion>2026.12.07.0536</AssemblyVersion>
+    <FileVersion>2026.12.07.0536</FileVersion>
     <PackageTags>aspire;integration;hosting;dragonfly;redis;cache;caching</PackageTags>
     <Description>DragonflyDB support for .NET Aspire. Adds a Dragonfly resource (Redis-compatible) to an Aspire AppHost.</Description>
     <PackageReadmeFile>PackageReadme.md</PackageReadmeFile>
